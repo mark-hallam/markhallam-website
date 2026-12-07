@@ -57,6 +57,15 @@
       ]
     },
     {
+      "name": "Nullius",
+      "status": "Open source, Apache 2.0",
+      "summary": "A referee for laws an AI proposes. It does not take the formula's word: a Lean check, a test against exact numbers, and a separate script you can run yourself. The first night it found seven results for thermoelectric transport, each within 0.06% of exact theory where the formulas in use are off by a few percent, and sometimes by half. Apache 2.0. Built with Claude.",
+      "links": [
+        "https://www.markhallam.com.au/writing/what-the-first-night-with-nullius-found",
+        "https://github.com/mark-hallam/nullius"
+      ]
+    },
+    {
       "name": "mStack",
       "status": "Open source, MIT licensed",
       "summary": "My open source collection of skills for people and their AI agents, agent agnostic and MIT licensed. outcome-first settles the goal and every question up front, then runs to a proven result; multi-evaluator improves a product in rounds with AI reviewers from different makers; design-direction builds whole working directions to choose from; ping-me and away-mode keep me in the loop from my phone; crew runs work in the background. Written for Claude, Codex or Cursor. I use it on this site.",
