@@ -186,6 +186,31 @@ body {
 .essay-prose pre code {
   font-size: inherit;
 }
+.essay-prose .formula {
+  margin: 0 0 28px;
+  max-width: 64ch;
+}
+.essay-prose .formula img {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+}
+.essay-prose .formula img.formula-dark {
+  display: none;
+}
+:root[data-theme="dark"] .essay-prose .formula img.formula-light {
+  display: none;
+}
+:root[data-theme="dark"] .essay-prose .formula img.formula-dark {
+  display: block;
+}
+.essay-prose .formula figcaption {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--color-muted);
+}
 .essay-prose .accent {
   background: linear-gradient(90deg, var(--color-brand-purple), var(--color-brand-pink));
   -webkit-background-clip: text;
