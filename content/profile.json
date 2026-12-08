@@ -59,7 +59,7 @@
     {
       "name": "Nullius",
       "status": "Open source, Apache 2.0",
-      "summary": "A referee for laws an AI proposes. It does not take the formula's word: a Lean check, a test against exact numbers, and a separate script you can run yourself. The first night it found seven results for thermoelectric transport, each within 0.06% of exact theory where the formulas in use are off by a few percent, and sometimes by half. Apache 2.0. Built with Claude.",
+      "summary": "A referee for laws an AI proposes. It does not take the formula's word: a Lean check of the units, a test against exact numbers, and a separate script you can run yourself. Seven thermoelectric shortcuts from the first night stay within 0.06% of the exact integrals. The integrals and the end limits were already in print. The series in the measured variable, and the fitted switches, were not found in the sources checked. Apache 2.0. Built with Claude.",
       "links": [
         "https://www.markhallam.com.au/writing/what-the-first-night-with-nullius-found",
         "https://github.com/mark-hallam/nullius"
