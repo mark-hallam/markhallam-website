@@ -3,7 +3,7 @@ title: "Better formulas, found using AI"
 date: "2026-12-08"
 revised: "2026-12-08"
 dek: "AI can invent a scientific formula in a second, and it sounds just as sure when it is wrong. I built a free tool that checks the formula instead of trusting it. In its first day it approved ten formulas that are far more accurate than the ones scientists use now. Here is what that means in plain words, and how you can join in."
-readMinutes: 8
+readMinutes: 11
 category: "Research"
 number: 19
 ---
@@ -100,6 +100,177 @@ nullius judge bcs-critical-field candidates/bcs_critical_field.json
 ```
 
 If a hundred people each spent one evening's AI allowance on a different problem, checked by a referee that takes nobody's word for it, the shared list would hold more checked results in a week than I can produce in a year.
+
+## The formulas, before and after
+
+You do not need to read these to follow the story. They are here so anyone can see exactly what changed, and copy the new one. In each pair the first is the formula people type today and the second is the one the referee approved. "Off" is the biggest gap from the exact answer.
+
+**1. How strong a magnet a superconductor can take, as it warms up**
+
+Used today, 15% off:
+
+```
+H_c(T) = H_c(0) (1 - t^2)                                  t = T/T_c
+```
+
+New, 0.0005% off:
+
+```
+H_c(T) = H_c(0) sqrt( w Hi + (1 - w) Lo )                   t = T/T_c,  L = ln(1/t)
+
+Hi = 3.0159912 t^2 L^2 exp(0.4540086 L + 0.0920241 L^2 + 0.0211161 L^3 + 0.00406162 L^4)
+Lo = 1 - 2.1148126 t^2 + 8 (t/a) K1(a/t) + 8 K0(a/t)^2 - 4 (t/a) K1(2a/t)       a = 1.7638770
+w  = exp( -(0.705 (1/t - 1))^10.2 )                         K0, K1: Bessel functions
+```
+
+**2. How strongly a superconductor holds its special state, as it warms up**
+
+Used today, 1.9% off:
+
+```
+Delta(T) = 1.764 k_B T_c tanh( 1.74 sqrt(1/t - 1) )        t = T/T_c
+```
+
+New, 0.01% off:
+
+```
+Delta(T) = 1.763877 k_B T_c [ w H + (1 - w) Lo ]            t = T/T_c,  L = ln(1/t)
+
+H  = t sqrt( 3.0159912 L exp(0.6810129 L + 0.1582828 L^2 + 0.0357996 L^3) )
+Lo = 1 - sqrt(3.562145 t) exp(-1.763877/t) (1 - t/14.11102)
+w  = exp( -(0.6 (1/t - 1))^5 )
+```
+
+**3. How much a metal wire resists electricity as temperature changes**
+
+Used today, about 3% off:
+
+```
+rho(T) = A (T/Theta)^5 J(Theta/T), with J replaced by a ratio of two polynomials
+that has 12 fitted numbers (Goetsch and co-authors, 2012; too long to print here)
+```
+
+New, 0.0065% off:
+
+```
+rho(T) = A (T/Theta)^5 J(x)                                 x = Theta/T
+J  = w H + (1 - w) L,        w = 1 / (1 + sinh(x/4.405)^9.55)
+
+H  = (x^4/4) (1 - 13 x^2/720) / (1 + 3 x^2/80)
+L  = 124.4313306 - exp(-x) (x^5 + 5 x^4 + 20 x^3 + 60 x^2 + 120 x + 120)
+```
+
+**4. How much of a material's heat is carried by its electrons**
+
+Used today, 3.65% off:
+
+```
+L = 1.5 + exp( -|S| / 116 )                                L in 10^-8 W Ohm/K^2, S in µV/K
+```
+
+New, 0.05% off:
+
+```
+L = (k_B/e)^2 [ C + (M - C) / (1 + (sinh(s)/0.635)^7) ]     s = |S| e/k_B   (S is the measured voltage per degree; k_B/e = 86.17 µV/K)
+
+M = pi^2/3 - s^2
+C = 2 + exp(2 - s)/4
+```
+
+**5. A score used to rank materials that turn heat into electricity**
+
+Used today, about 3% off:
+
+```
+mu_w = K sigma g,      K = 3 h^3 / (8 pi e (2 m_e k_B T)^(3/2))
+g = exp(s - 2) / (1 + exp(-5 (s - 1)))  +  (3 s/pi^2) / (1 + exp(5 (s - 1)))
+```
+
+New, 0.06% off:
+
+```
+mu_w = K sigma g,      K as before
+g = C + (M - C) / (1 + (2 sinh(s/2)/0.72)^7.5)
+
+M = 3 s/pi^2
+C = exp(s - 2) - exp(2 - s)/72
+```
+
+**6. A correction needed to count the charge carriers in a material**
+
+Used today, 0.69% off:
+
+```
+r_H = 1.17 - 0.216 / (1 + exp( (|S| - 101) / 67.1 ))       S in µV/K
+```
+
+New, 0.03% off:
+
+```
+r_H = C + (M - C) / (1 + ((3/2) sinh(s/2))^4.8)             u = exp(2 - s)
+
+M = 1 + 3 s^2 / (4 pi^2)
+C = (3 pi/8) (1 - (3 sqrt(2)/4 - 1) u)
+```
+
+**7. How the voltage a material gives from heat depends on how it is doped**
+
+Used today, up to 13% off (textbook pair); 0.2% to 2% (2021):
+
+```
+s = 2 - ln p                 lightly doped        p = n/N_c  (how heavily doped)
+s = pi^2 / (3 t)             heavily doped        t = (3 sqrt(pi) p/4)^(2/3)
+s = ln(1.075 + e^2/p)        Zhu and co-authors, 2021
+```
+
+New, 0.04% off:
+
+```
+s = C + (M - C) / (1 + (9.04/p)^7)
+
+C = 2 - ln p + p (0.146447 + 0.036502 p) / (1 + 0.336092 p + 0.013859 p^2)
+M = (pi^2 / (3 t)) (1 + pi^2 / (12 t^2))
+```
+
+**8. How heavy the charge carriers behave**
+
+Used today, 2.7% off:
+
+```
+m*/m_e = 0.924 (300 K/T) (n_H / 10^20 cm^-3)^(2/3) q
+q = 3 (exp(s - 2) - 0.17)^(2/3) / (1 + exp(-5 (s - 1/s)))  +  s / (1 + exp(5 (s - 1/s)))
+```
+
+New, 0.09% off (a longer version: 0.04%):
+
+```
+m* = (h^2 / (2 k_B T)) (n_H / (4 pi))^(2/3) q               u = exp(2 - s)
+q = C + (M - C) / (1 + (s/0.926)^6.66)
+
+M = (3/2)^(2/3) (3 s/pi^2) (1 + 3 s^2/(8 pi^2))^(-2/3)
+C = (3 sqrt(pi)/4)^(2/3) exp(2 (s - 2)/3) (1 - 0.0614325 u) / (1 + 0.0766387 u)
+```
+
+**9. The heat formula again, for two other kinds of material**
+
+Used today, up to 33% and 50% off (the standard formula, used outside the material it was made for):
+
+```
+L = 1.5 + exp( -|S| / 116 )
+```
+
+New, 0.014% and 0.056% off:
+
+```
+L = (k_B/e)^2 [ C + (M - C) / (1 + (sinh(s)/a)^m) ]
+
+First kind:    M = pi^2/3 - s^2/5
+               C = 3 + (13/1728) u^2 / (1 + (11/52) u)                    u = exp(3 - s),  a = 0.864, m = 5.88
+Second kind:   M = pi^2/3 + s^2/15 + 16 s^4 / (225 pi^2)
+               C = 4 - u/8 + (347/15552) u^2 / (1 + (701/2776) u)         u = exp(4 - s),  a = 3.16,  m = 4.6
+```
+
+In the formulas that use `s`: `s` is the voltage the material gives per degree of temperature difference, divided by 86.17 microvolts per degree. `exp` is the exponential function, `ln` the natural logarithm, `sinh` and `tanh` the hyperbolic functions on any scientific calculator.
 
 ## For specialists
 
