@@ -1,5 +1,5 @@
 ---
-title: "Nullius: an open referee for AI-proposed physics, and ten better formulas from its first day"
+title: "Better formulas, found using AI"
 date: "2026-12-08"
 revised: "2026-12-08"
 dek: "AI can invent a scientific formula in a second, and it sounds just as sure when it is wrong. I built a free tool that checks the formula instead of trusting it. In its first day it approved ten formulas that are far more accurate than the ones scientists use now. Here is what that means in plain words, and how you can join in."
