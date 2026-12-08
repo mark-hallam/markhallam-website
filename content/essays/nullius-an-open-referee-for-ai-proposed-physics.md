@@ -14,7 +14,7 @@ So I built a referee. It is called Nullius, from an old science motto that means
 
 On its first day, the referee approved ten formulas that are much more accurate than the ones scientists and engineers use today. This page explains what that means, without the maths.
 
-<aside style="margin:40px 0;padding:24px 28px;border:1px solid #ebeaed;border-radius:14px;background:#fafafa;max-width:64ch;"><div style="font-size:13px;font-weight:600;letter-spacing:0.04em;color:#6b7280;margin-bottom:14px;">AT A GLANCE</div><dl style="margin:0;font-size:16px;line-height:1.55;color:#2c2c54;"><dt style="font-weight:600;color:#0f1419;">Built</dt><dd style="margin:0 0 10px 0;">7 December 2026, in one sitting with Claude</dd><dt style="font-weight:600;color:#0f1419;">First results</dt><dd style="margin:0 0 10px 0;">8 December 2026, within eighteen hours of the first commit</dd><dt style="font-weight:600;color:#0f1419;">Passed all three checks</dt><dd style="margin:0 0 10px 0;">Ten formulas, each within 0.1% of the exact answer</dd><dt style="font-weight:600;color:#0f1419;">Tools</dt><dd style="margin:0 0 10px 0;">Claude Code on a Claude Max subscription (Claude Fable 5.2), Cursor Pro (Grok), about US$110 of Claude API credit</dd><dt style="font-weight:600;color:#0f1419;">Open</dt><dd style="margin:0;">Apache 2.0, with a public ledger of every law judged</dd></dl></aside>
+<aside style="margin:40px 0;padding:24px 28px;border:1px solid #ebeaed;border-radius:14px;background:#fafafa;max-width:64ch;"><div style="font-size:13px;font-weight:600;letter-spacing:0.04em;color:#6b7280;margin-bottom:14px;">AT A GLANCE</div><dl style="margin:0;font-size:16px;line-height:1.55;color:#2c2c54;"><dt style="font-weight:600;color:#0f1419;">Built</dt><dd style="margin:0 0 10px 0;">7 December 2026, in one sitting with Claude</dd><dt style="font-weight:600;color:#0f1419;">First results</dt><dd style="margin:0 0 10px 0;">8 December 2026, within eighteen hours of the first commit</dd><dt style="font-weight:600;color:#0f1419;">Passed all three checks</dt><dd style="margin:0 0 10px 0;">Ten formulas, each within 0.1% of the exact answer</dd><dt style="font-weight:600;color:#0f1419;">Tools</dt><dd style="margin:0 0 10px 0;">Claude Code on a Claude Max subscription (Claude Fable 5.2), Grok Build, about US$110 of Claude API credit</dd><dt style="font-weight:600;color:#0f1419;">Open</dt><dd style="margin:0;">Apache 2.0, with a public ledger of every law judged</dd></dl></aside>
 
 ## The problem these formulas solve
 
@@ -74,10 +74,10 @@ I am a founder, not a physicist. I built Nullius on 7 December 2026 in one sitti
 It ran on ordinary paid accounts that anyone can buy:
 
 - **Claude Code** on a Claude Max subscription, using the model Claude Fable 5.2 throughout.
-- **Cursor** on a Pro plan, using Grok.
+- **Grok Build**, a second coding agent from a different maker.
 - About **US$110** of extra Claude credit, for runs where the AI proposes formulas by itself and the referee judges them.
 
-The way of working is simple to describe. One AI runs the project. For each question it starts a fresh AI with written instructions, then checks the answer with its own calculation. Before anything is called a result, another AI searches for whether someone has already published it. A second AI from a different company, Cursor with Grok, reviewed the work independently. Where the two disagreed, the more cautious version went on the page.
+The way of working is simple to describe. One AI runs the project. For each question it starts a fresh AI with written instructions, then checks the answer with its own calculation. Before anything is called a result, another AI searches for whether someone has already published it. A second AI from a different company, Grok Build, reviewed the work independently. Where the two disagreed, the more cautious version went on the page.
 
 Ten formulas and one unexpected link, in a day, on two subscriptions. I never ran out of ideas to test. I ran out of usage: the subscription hit its limit twice that day, and everything stopped until it reset.
 
@@ -87,17 +87,21 @@ That is why this is open to everyone. One person's AI allowance is the bottlenec
 
 - **Check a result.** Every write-up names one small program. Run it and see the numbers for yourself. If something is wrong, say so.
 - **Read what I could not.** Each write-up lists the books and papers nobody on this project could open. If you can get into a university library and one of them already contains a formula, tell me. The page will be corrected and you will be credited.
-- **Lend your AI usage.** You do not send me anything. You run Nullius on your own Claude or Cursor account, point it at an open problem and set your own spending limit. Your password and keys never leave your computer.
-- **Add to the public record.** Everything you test, pass or fail, can go into a shared public list with your name on it. Each entry is automatically re-checked before it is accepted. A failed formula on the list is one that nobody has to pay to test again.
+- **Lend your AI usage.** You do not send me anything. You run Nullius on your own computer with your own Claude account, or with any other AI by pasting its prompts in. You pick an open problem and how many rounds to run. Your password and keys never leave your computer.
+- **Add to the public record.** Everything you test, pass or fail, can go into a shared public list with your name on it. Each entry is automatically re-checked before I accept it, and Nullius reads the list first, so it never spends your usage on a formula someone has already tested. The latest results are on the [findings page](https://mark-hallam.github.io/nullius-ledger/), which rebuilds itself.
 - **Bring a problem.** If your field uses a rough formula or a lookup table for something that can be calculated exactly, it is a candidate.
 
-To start, you need a computer with Python:
+To start, you need a computer with Python, and GitHub's command-line tool if you want to send your results in:
 
 ```bash
 git clone https://github.com/mark-hallam/nullius && cd nullius
 pip install -e ".[all]"
-nullius judge bcs-critical-field candidates/bcs_critical_field.json
+gh repo fork mark-hallam/nullius-ledger --clone
+nullius loop bcs-gap --rounds 3 --ledger nullius-ledger
+nullius submit runs/bcs-gap/<run> --ledger nullius-ledger --contributor <you> --open-pr
 ```
+
+The first two lines install it. The third makes your own copy of the shared list. The fourth lets your AI propose formulas while the referee judges them. The last sends what you found.
 
 If a hundred people each spent one evening's AI allowance on a different problem, checked by a referee that takes nobody's word for it, the shared list would hold more checked results in a week than I can produce in a year.
 
