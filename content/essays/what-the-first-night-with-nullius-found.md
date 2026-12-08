@@ -1,6 +1,7 @@
 ---
 title: "What a frontier lab would type"
 date: "2026-12-08"
+revised: "2026-12-08"
 dek: "Seven closed forms from the first night Nullius ran. What a lab would type, what was already in print, and the check beside the formula."
 readMinutes: 7
 category: "Case study"
@@ -51,7 +52,7 @@ Same setting unless the line says otherwise: one parabolic band, acoustic-phonon
 
 **Diffusion, and where the Fermi level sits.** The Einstein relation ties the diffusion coefficient to the mobility as the doping changes. The closed form is 0.037% off at its worst. A companion formula for the Fermi level misses the exact level by 0.00002, as a fraction of the larger of 1 and the level. The classical series is Joyce and Dixon's, and the radicals through the fourth term are already in print. Nilsson's formula from 1973 is one earlier closed form. On the range used here it misses the level by up to 0.006 and the Einstein ratio by 0.8%, which is this project's own differentiation of it, not a number Nilsson stated. Chang and Izabelle, Van Cong and Debiais, Antia, and Fukushima are tighter on the errors they state. Tables of coefficients beat a short formula. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/einstein-relation.md).
 
-**A mass from two measurements.** The Seebeck effective mass is read from the Seebeck coefficient and the Hall density. The 2022 formula is 2.70% off at its worst, and it has no real value below about 20 µV/K. The form the gates kept is 0.039% off, at 50 µV/K. The script shipped with the write-up checks a shorter form, which is 0.38% off at 290 µV/K. A lab that runs the script should expect 0.38%. The 0.039% figure is the longer form. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/seebeck-mass.md).
+**A mass from two measurements.** The Seebeck effective mass is read from the Seebeck coefficient and the Hall density. The 2022 formula is 2.70% off at its worst, and it has no real value below about 20 µV/K. The form the gates kept is 0.039% off, at 50 µV/K. The script shipped with the write-up checks a shorter form. An audit later the same day found that its second-order coefficient had been mis-derived; corrected, the short form is 0.09% off at 107 µV/K. The 0.039% figure is the longer form. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/seebeck-mass.md).
 
 ## The check beside the formula
 

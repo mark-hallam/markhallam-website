@@ -59,8 +59,9 @@
     {
       "name": "Nullius",
       "status": "Open source, Apache 2.0",
-      "summary": "A referee for laws an AI proposes. It does not take the formula's word: a Lean check of the units, a test against exact numbers, and a separate script you can run yourself. Seven thermoelectric shortcuts from the first night stay within 0.06% of the exact integrals. The integrals and the end limits were already in print. The series in the measured variable, and the fitted switches, were not found in the sources checked. Apache 2.0. Built with Claude.",
+      "summary": "A referee for laws an AI proposes. It does not take the formula's word: a Lean check of the units, a test against exact numbers, and a separate script you can run yourself. Ten closed forms from its first day stay within 0.1% of exact theory, from the Lorenz number of a thermoelectric to the critical field of a superconductor (0.0005%, where the parabola in use is up to 15% off), and the Seebeck coefficient turned out to be the entropy of a two-dimensional gas. The limits and the methods were already in print. The series in the measured variable, the joined forms and that connection were not found in the sources checked. Apache 2.0. Built with Claude and Cursor, and open to anyone who wants to run it on their own account.",
       "links": [
+        "https://www.markhallam.com.au/writing/nullius-an-open-referee-for-ai-proposed-physics",
         "https://www.markhallam.com.au/writing/what-the-first-night-with-nullius-found",
         "https://github.com/mark-hallam/nullius"
       ]
