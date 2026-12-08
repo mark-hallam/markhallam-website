@@ -1,28 +1,30 @@
 ---
-title: "What a frontier lab would type"
+title: "What the first night with Nullius found"
 date: "2026-12-08"
 revised: "2026-12-08"
-dek: "Seven closed forms from the first night Nullius ran. What a lab would type, what was already in print, and the check beside the formula."
-readMinutes: 7
+dek: "The first seven formulas my AI referee approved, in plain words: what each one is for, how much better it is than the one in use, and what was already known. The fuller story is in a later article."
+readMinutes: 5
 category: "Case study"
 number: 18
 ---
 
-A lab measures the Seebeck coefficient, the voltage a temperature difference makes, and then it needs the Lorenz number. Multiply that by the electrical conductivity and the temperature and you have the electronic thermal conductivity. Subtract it from the measured thermal conductivity and what remains is the lattice. The formula people type for this is a fit from 2015. On the model it was fitted to, its largest error is 3.65%, at 217 µV/K.
+This page covers the first night. The full story, with ten formulas, how it was made and how to join in, is here: [Better formulas, found using AI](/writing/nullius-an-open-referee-for-ai-proposed-physics).
 
-I wanted a referee that would refuse a formula on the strength of a confident write-up. An AI can propose a law in a second. I want that law checked on numbers it was never shown, by a second program written apart from the first. That referee is Nullius. The first night it ran, it came back with seven results. This is how I would hand them to a lab.
+## The idea
 
-## What the lab is trusting
+AI can invent a scientific formula in a second, and it sounds just as sure when it is wrong. I wanted a referee that would check the formula and ignore the confident write-up. That referee is Nullius. The name is an old science motto: take nobody's word for it.
 
-Nullius puts a proposed law through three gates. The units have to agree, and a Lean proof checker confirms that. The law has to hold on data it was not tuned on. It has to meet the exact theory at each limit, including the way it gets there.
+It runs three checks. Do the units make sense, confirmed by a separate program that checks mathematical proofs. Does the formula work on numbers it was never shown. And does it match exact theory at the extremes. I built it with Claude, and the code is free and open.
 
-The name is the old motto: take nobody's word for it. The code is open, under the Apache 2.0 licence. I built it with Claude. The gates do the judging.
+## What these formulas are for
 
-[Nullius on GitHub](https://github.com/mark-hallam/nullius). The write-ups are in [docs/findings](https://github.com/mark-hallam/nullius/tree/main/docs/findings).
+Some materials turn heat into electricity. Warm one side and a voltage appears. Scientists who study them take a few measurements and then need to work out other things they cannot measure directly, such as how much of the heat is carried by electrons.
 
-## The number they type first
+Physics has an exact way to work each of these out, but it is slow, so people type a short formula that is roughly right. The first night, Nullius approved seven short formulas that are much closer to the exact answer.
 
-One parabolic band, acoustic-phonon scattering. That is the model behind the 2015 fit, and it is the model in the figure. Set `s = |S| e / k_B`, with `k_B/e = 86.1733 µV/K`.
+## The first one, as an example
+
+A lab measures the voltage a material gives from heat. It then wants to know how much heat the electrons carry. The shortcut most labs type dates from 2015 and is up to 3.65% off. The same authors gave a longer one that is 0.33% off. This one is at most 0.05% off:
 
 <figure class="formula">
 <img class="formula-light" src="/assets/nullius/lorenz-light.png" width="1680" height="928" alt="L equals (k_B over e) squared, times C plus (M minus C) over 1 plus (sinh s over 0.635) to the 7. M equals pi squared over 3, minus s squared. C equals 2 plus one quarter e to the (2 minus s). s equals the absolute value of S, times e over k_B.">
@@ -30,51 +32,41 @@ One parabolic band, acoustic-phonon scattering. That is the model behind the 201
 <figcaption>Lorenz number</figcaption>
 </figure>
 
-That is the number a lab pastes into the notebook. On 20,000 points, from 0.001 µV/K to 4050 µV/K, the largest error is 0.050%, at 55 µV/K. The 2015 fit is Kim and co-authors, *APL Materials*.
+You do not need to read it. The point is that it is short enough to paste into a spreadsheet, and nearly every number in it comes straight from the exact theory. Only two numbers, 0.635 and 7, were tuned.
 
-Both ends are the ends of the exact integral. In a metal the Lorenz number is Sommerfeld's value minus `s` squared, up to a remainder that is exponentially small. That approximation was already in print. In a semiconductor the series kept here is `2 + exp(2 - s) / 4`, and on this expansion the next two powers are zero. That series, written in the Seebeck coefficient, was not found in the sources checked. The two numbers in the switch, 0.635 and 7, were chosen to make the largest error as small as possible.
+An earlier attempt was within 0.1% and the referee still rejected it, because it behaved wrongly at one extreme. That is the referee doing its job.
 
-A longer form from the same night stays inside 0.005% on the simulation gate. The short form in the figure is the one to paste. The series, the table, and the script are in the [write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/lorenz-seebeck.md).
+## All seven
 
-An earlier version stayed inside 0.1%, and the gates still killed it. The approach to the semiconductor limit was wrong. The formula above is the one that got through.
+"Off" means the biggest gap between the shortcut and the exact answer.
 
-## How a lab would use the other six
+- **How much heat the electrons carry.** New formula 0.05% off; the one in use 3.65% off.
+- **The same, for two other kinds of material.** New formulas 0.014% and 0.056% off. Using the standard formula on these materials is up to 33% and 50% off.
+- **A score for ranking these materials.** New formula 0.06% off; the one in use about 3% off.
+- **A correction for counting the charge carriers.** New formula 0.03% off; a 2022 formula 0.69% off.
+- **How the voltage depends on how the material is doped.** New formula 0.04% off; the two textbook formulas are up to 13% off in the range that matters, and a 2021 formula 0.2% to 2% off.
+- **How heavy the charge carriers behave.** New formula 0.04% off, with a shorter version 0.09% off; the one in use 2.7% off.
+- **How quickly carriers spread out.** New formula 0.037% off. A formula from 1989 is already about this accurate, so this one is not an improvement and I do not count it as one.
 
-Same setting unless the line says otherwise: one parabolic band, acoustic-phonon scattering. The percentage is the largest error against the exact integrals.
+## What was already known
 
-**The scattering is something else.** Polar-optical scattering, or ionised impurities, and the formula above is the wrong model: 32.7% off and 49.5% off at the far end of the grid. A lab that knows its scattering switches. The closed forms for those two are 0.0136% off at 40 µV/K, and 0.0562% off at 101 µV/K. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/lorenz-other-scattering.md).
+Most of it. The exact theory is in textbooks, and so are the answers at the two extremes that each formula joins together. Other scientists had already published shortcuts that join the two ends; theirs were less accurate. Each write-up names them.
 
-**Ranking one material against another.** Weighted mobility is the number the field compares. Snyder, Snyder, Wood, Gurunathan, Snyder and Niu (2020) already join the two ends and state that their fit is within 3% above 20 µV/K. On this grid that fit is 3.2% off in the range they stated, and it is not the formula to use for a metal. The closed form is 0.057% off at its worst, at 89 µV/K. The correction past their classical end, and the switch, were not found in the sources checked. The reduced chemical potential comes out of the same expression, with no root to solve: `eta = ln(exp(1/g) - 1)`. That misses the exact level by 0.00062, as a fraction of the larger of 1 and the level. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/weighted-mobility.md).
+What a literature search on 8 December 2026 did not find is these specific formulas. Some books and paid-access papers were not read, and each write-up lists them. So the claim is "not found in what we checked". It is not "first".
 
-**A Hall reading into a carrier density.** The Hall voltage gives a density `n_H`. The true density is that times the Hall factor. The exact factor runs from 1 in a metal to 3π/8, about 1.178, in a non-degenerate semiconductor. Setting it to 1 or to 1.18 misses an end by about 15% and 18%. Those two limits, and the integral that connects them, were already in print. A sigmoid published in 2022 is 0.69% off at the edge of the grid, and it does not land on either limit. The short closed form is 0.031% off at its worst, at 51 µV/K, and the density is `n = r_H / (e |R_H|)`. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/hall-factor.md).
+These are also formulas for a simplified model of a material, the same model the existing shortcuts were built for. A real crystal is more complicated than the model. The gain is that the formula stops adding an error of its own.
 
-**Seebeck against doping.** This is the curve in the papers. The two textbook formulas are each good at one end. In the middle, where the materials work, the better of the two is 13% off in the Seebeck coefficient, at 145 µV/K. Novitskii and Mori had already put that gap at about 13% near the same place. The formula for the whole range takes a carrier density and returns the Seebeck coefficient. Its largest error is 0.0395%, at 74 µV/K. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/pisarenko.md).
+## How the numbers were checked
 
-**Diffusion, and where the Fermi level sits.** The Einstein relation ties the diffusion coefficient to the mobility as the doping changes. The closed form is 0.037% off at its worst. A companion formula for the Fermi level misses the exact level by 0.00002, as a fraction of the larger of 1 and the level. The classical series is Joyce and Dixon's, and the radicals through the fourth term are already in print. Nilsson's formula from 1973 is one earlier closed form. On the range used here it misses the level by up to 0.006 and the Einstein ratio by 0.8%, which is this project's own differentiation of it, not a number Nilsson stated. Chang and Izabelle, Van Cong and Debiais, Antia, and Fukushima are tighter on the errors they state. Tables of coefficients beat a short formula. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/einstein-relation.md).
+Every percentage on this page comes from a separate program that does not use the referee's code. It works out the exact answer to many more digits than a calculator holds and reports the biggest gap.
 
-**A mass from two measurements.** The Seebeck effective mass is read from the Seebeck coefficient and the Hall density. The 2022 formula is 2.70% off at its worst, and it has no real value below about 20 µV/K. The form the gates kept is 0.039% off, at 50 µV/K. The script shipped with the write-up checks a shorter form. An audit later the same day found that its second-order coefficient had been mis-derived; corrected, the short form is 0.09% off at 107 µV/K. The 0.039% figure is the longer form. [Write-up](https://github.com/mark-hallam/nullius/blob/main/docs/findings/seebeck-mass.md).
+Later the same day an audit recalculated every number in the write-ups from scratch. It found two mistakes of ours, and this page was corrected. One fix made the shorter carrier-weight formula four times better.
 
-## The check beside the formula
+The referee's own tests, 202 of them, pass on both Linux and Mac.
 
-Lean checks that the units agree. That is the whole of the proof. I compiled the seven certificate files in the repository. Each one goes through. Each one depends only on `propext`, `Classical.choice` and `Quot.sound`, the three axioms the project treats as standard. A certificate says the two sides of the law have the same physical dimension.
+## For specialists
 
-The 0.039% effective-mass law has no certificate file. The same unit gate accepted it inside the test suite.
-
-The percentages on this page come from scripts that do not import the referee. They evaluate the exact integrals at high precision and report the largest error. I re-ran those scripts, and the gate tests, before writing the numbers above.
-
-On the commit that published the formulas, the suite passed on GitHub: 178 tests, on Linux and on Apple silicon, and the referee's own quick check passed on both.
-
-## The honest part
-
-These are closed forms for a model, the same model the formulas in use were fitted to. A real crystal is a harder object than that model. The gain is that the formula stops adding an error of its own, and the limits it approaches are the right limits.
-
-The integrals, and the limits at each end, were already in print. Kim, Snyder and his coauthors, May and Snyder, Joyce and Dixon, and the textbooks had the pieces. What a search on 8 December 2026 did not find is the series written in the Seebeck coefficient or the carrier density, and the fitted switch that joins the two ends. Kim's supplement, Lim's paper, the 2022 mass paper, and the standard books were not opened. "Not found in the sources checked" is the claim. "Unpublished" and "first" are not.
-
-The two numbers in each switch were chosen to make the largest error as small as possible. The write-up for each formula names the predecessor.
-
-## The code
-
-[github.com/mark-hallam/nullius](https://github.com/mark-hallam/nullius). If you check one file first, make it a write-up in [docs/findings](https://github.com/mark-hallam/nullius/tree/main/docs/findings), then run the script it names.
+In order above: the Lorenz number from the Seebeck coefficient for a single parabolic band with acoustic-phonon scattering; the same for polar-optical-like and ionised-impurity scattering; the weighted mobility; the Hall factor; the Seebeck coefficient against carrier density (the Pisarenko relation); the Seebeck effective mass; and the generalised Einstein relation. Errors are the largest relative error against the exact Fermi-Dirac integrals over the whole range. Where a paper states its own accuracy the write-up quotes it; otherwise the figure is this project's measurement of the printed formula.
 
 ## Sources
 

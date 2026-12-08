@@ -59,7 +59,7 @@
     {
       "name": "Nullius",
       "status": "Open source, Apache 2.0",
-      "summary": "A referee for laws an AI proposes. It does not take the formula's word: a Lean check of the units, a test against exact numbers, and a separate script you can run yourself. Ten closed forms from its first day stay within 0.1% of exact theory, from the Lorenz number of a thermoelectric to the critical field of a superconductor (0.0005%, where the parabola in use is up to 15% off), and the Seebeck coefficient turned out to be the entropy of a two-dimensional gas. The limits and the methods were already in print. The series in the measured variable, the joined forms and that connection were not found in the sources checked. Apache 2.0. Built with Claude and Cursor, and open to anyone who wants to run it on their own account.",
+      "summary": "A referee for laws an AI proposes. It does not take the formula's word: a Lean check of the units, a test against exact numbers, and a separate script you can run yourself. In its first day it approved ten formulas that are far more accurate than the ones scientists use today, for superconductors, metals and materials that turn heat into electricity; the largest error of each is under 0.1%, and for one the formula in use is up to 15% off. They are better shortcuts for known physics. Most of the ingredients were already published; the formulas themselves were not found in the sources checked. Apache 2.0. Built with Claude and Cursor, and open to anyone who wants to run it on their own account.",
       "links": [
         "https://www.markhallam.com.au/writing/nullius-an-open-referee-for-ai-proposed-physics",
         "https://www.markhallam.com.au/writing/what-the-first-night-with-nullius-found",
